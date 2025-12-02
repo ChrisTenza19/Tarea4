@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Participantes</title>
+</head>
+<body>
+    <h1>Formulario para Participantes</h1>
+
+    
+    <form action="/crear" method="POST">
+        <input type="text" name="nombre" placeholder="Nombre" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <button type="submit">Crear</button>
+    </form>
+
+    <h2>Usuarios Registrados</h2>
+
+  
+    <table border="1">
+        <tr>
+            <th>Nombre</th>
+            <th>Email</th>
+            <th>Acciones</th>
+        </tr>
+
+        {% for usuario in usuarios %}
+        <tr>
+            <td>{{ usuario.nombre }}</td>
+            <td>{{ usuario.email }}</td>
+            <td>
+                
+                <form action="/editar/{{ loop.index0 }}" method="POST" style="display:inline;">
+                    <input type="text" name="nombre" placeholder="Nuevo nombre" required>
+                    <input type="email" name="email" placeholder="Nuevo email" required>
+                    <button type="submit">Editar</button>
+                </form>
+
+                <a href="/eliminar/{{ loop.index0 }}">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>
